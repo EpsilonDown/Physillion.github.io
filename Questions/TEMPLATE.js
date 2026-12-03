@@ -5,9 +5,10 @@
 /* Question file. One answer per string: "Display name | points | alias1, alias2"
    points: 10 = very common ... 100 = very rare. Spelling is matched loosely. */
 (window.PHYSCILLION_QUESTIONS = window.PHYSCILLION_QUESTIONS || []).push({
-  q: "Your category name",
+  q: "Question",
   a: [
     "Common answer|10|alias",
     "Rare answer|80|alias one, alias two"
+   
   ]
 });
