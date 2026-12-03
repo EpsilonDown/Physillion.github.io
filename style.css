@@ -16,6 +16,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 /* screens */
 .screen{position:relative;z-index:5;height:100%;display:none;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;padding:1rem 1rem 120px;text-align:center}
 body[data-s=home] #home,body[data-s=game] #game,body[data-s=end] #end{display:flex}
+/* game panel sits at the top so the map's centre stays visible */
+#game{justify-content:flex-start;gap:.5rem;padding-top:.8rem}
 body[data-s=home] #ruler{display:none}
 h1{font-size:clamp(2.8rem,13vw,6.5rem);letter-spacing:-.04em;text-shadow:0 4px 40px #000}
 h1 span{color:var(--acc)}
@@ -33,14 +35,15 @@ h1 span{color:var(--acc)}
 .hud{display:flex;gap:1rem;align-items:center;justify-content:space-between;width:min(640px,100%);font-weight:700}
 #score{color:var(--acc);font-size:1.5rem}
 .card{width:min(640px,100%);background:#070b18d9;border:1px solid #ffffff24;border-radius:20px;padding:1.2rem;backdrop-filter:blur(10px);display:flex;flex-direction:column;gap:.9rem}
-.card h2{font-size:clamp(1.2rem,5vw,1.8rem)}
+.card h2{font-size:clamp(1.05rem,4vw,1.4rem)}
+#game .card{padding:.7rem .9rem;gap:.5rem;background:#070b18bf}
 .bar{height:6px;background:#ffffff1f;border-radius:6px;overflow:hidden}
 #tbar{display:block;height:100%;width:100%;background:var(--acc)}
-#ans{width:100%;padding:.8em 1em;border-radius:12px;border:2px solid #ffffff30;background:#0003;color:var(--ink);font-size:1.1rem}
+#ans{width:100%;padding:.6em .9em;border-radius:12px;border:2px solid #ffffff30;background:#0003;color:var(--ink);font-size:1.1rem}
 #ans:focus{outline:0;border-color:var(--acc)}
 #ans.bad{animation:shake .35s;border-color:#ff5d5d}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-#chips{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;max-height:28vh;overflow:auto}
+#chips{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;max-height:14vh;overflow:auto}
 #chips span{background:#ffb54722;border:1px solid #ffb54766;border-radius:999px;padding:.25em .8em;font-size:.9rem}
 #chips span.miss{background:none;border-color:#ffffff30;color:var(--dim)}
 #chips b{color:var(--acc)}
