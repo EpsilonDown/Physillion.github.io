@@ -44,12 +44,20 @@
     <h2>How to play</h2>
     <p>You get 7 random categories, 25 seconds each. Type as many answers as you can and press Enter.</p>
     <p>Common answers score low, rare ones score high. Every point zooms the map out, from the Planck scale (0) to the exosphere (7).</p>
-    <p>Questions live in <code>questions.js</code>. Open it in any text editor to add or change them.</p>
+    <p>Each question is its own file in the <code>questions</code> folder. Edit them in any text editor, or copy <code>_TEMPLATE.js</code> to add more.</p>
     <button id="close">Got it</button>
   </div>
 </div>
 
-<script src="questions.js"></script>
+<!-- QUESTIONS: one file per question. Add or remove lines to change the pool. -->
+<script src="questions/physicists_born_in_the_19th_century.js"></script>
+<script src="questions/physics_equations.js"></script>
+<script src="questions/functions_used_in_physics.js"></script>
+<script src="questions/named_stellar_objects.js"></script>
+<script src="questions/fundamental_constants.js"></script>
+<script src="questions/physics_laboratories.js"></script>
+<script src="questions/physics_experiments.js"></script>
+<script src="questions/inequalities_and_limits_in_physics.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
