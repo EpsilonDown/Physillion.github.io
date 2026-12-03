@@ -4,8 +4,8 @@
    Matching: an answer counts if the player's text CONTAINS any name/alias phrase
    (extra words are fine, small typos allowed). Empty Korean name = reuse the English one. */
 (window.PHYSCILLION_QUESTIONS = window.PHYSCILLION_QUESTIONS || []).push({
-  q: "Inequalities & limits in Physics",
-  qKo: "물리학의 부등식과 한계",
+  q: "Name an Inequality or limit in Physics (One that has > or ⩾ in its definition)",
+  qKo: "물리학에서 나오는 부등식 또는 한계 이름 대기 (> 이나 ⩾으로 표현되는 식)",
   a: [
     "Heisenberg uncertainty principle|10|uncertainty principle, law of uncertainty, uncertainty|하이젠베르크 불확정성 원리|불확정성 원리,불확정성,불확정성 원칙",
     "Landauer limit|40|landauer's principle|란다우어 한계|란다우어 원리",
@@ -15,7 +15,6 @@
     "Carnot limit|45|carnot efficiency|카르노 한계|카르노 효율",
     "Bekenstein bound|55|bekenstein|베켄슈타인 한계|베켄슈타인 경계,베켄슈타인",
     "Chandrasekhar limit|40||찬드라세카르 한계|찬드라세카르",
-    "Triangle inequality|40||삼각 부등식|삼각부등식",
     "Clausius inequality|55||클라우지우스 부등식|",
     "Eddington limit|50||에딩턴 한계|에딩턴 광도",
     "CHSH inequality|60|chsh|CHSH 부등식|",

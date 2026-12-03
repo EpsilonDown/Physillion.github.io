@@ -4,8 +4,8 @@
    Matching: an answer counts if the player's text CONTAINS any name/alias phrase
    (extra words are fine, small typos allowed). Empty Korean name = reuse the English one. */
 (window.PHYSCILLION_QUESTIONS = window.PHYSCILLION_QUESTIONS || []).push({
-  q: "Physics laboratories",
-  qKo: "물리학 연구소",
+  q: "Name a Physics laboratory",
+  qKo: "물리학 연구소 이름 대기",
   a: [
     "CERN|10|||세른,유럽입자물리연구소",
     "Fermilab|15|fermi lab, fermi national accelerator laboratory|페르미 연구소|페르미랩,페르미 국립 가속기 연구소",

@@ -4,8 +4,8 @@
    Matching: an answer counts if the player's text CONTAINS any name/alias phrase
    (extra words are fine, small typos allowed). Empty Korean name = reuse the English one. */
 (window.PHYSCILLION_QUESTIONS = window.PHYSCILLION_QUESTIONS || []).push({
-  q: "Physicists born in the 19th century",
-  qKo: "19세기에 태어난 물리학자",
+  q: "Name a Physicist born in the 19th century",
+  qKo: "19세기에 태어난 물리학자 이름 대기",
   a: [
     "Albert Einstein|10|einstein|알베르트 아인슈타인|아인슈타인",
     "Niels Bohr|12|bohr|닐스 보어|보어",
