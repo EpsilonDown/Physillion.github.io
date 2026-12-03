@@ -1,0 +1,65 @@
+*{box-sizing:border-box;margin:0}
+:root{--ink:#e8eefc;--dim:#8b9bc0;--acc:#ffb547;--bg:#070b18}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:ui-rounded,"Segoe UI",system-ui,sans-serif;overflow:hidden}
+button{font:inherit;cursor:pointer;color:inherit}
+
+/* zooming map */
+#map{position:fixed;inset:0;overflow:hidden}
+.layer{position:absolute;inset:0;display:grid;place-items:center;text-align:center;box-shadow:inset 0 0 0 2px #fff3;
+  transition:transform 1.8s cubic-bezier(.65,0,.35,1),opacity 1.8s;will-change:transform}
+.layer b{display:block;font-size:min(34vw,240px);line-height:1;opacity:.2}
+.layer h3{font-size:clamp(1rem,4vw,1.6rem);margin-top:.4rem;opacity:.5}
+.layer span{font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;color:var(--dim)}
+
+/* screens */
+.screen{position:relative;z-index:5;height:100%;display:none;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;padding:1rem 1rem 120px;text-align:center}
+body[data-s=home] #home,body[data-s=game] #game,body[data-s=end] #end{display:flex}
+body[data-s=home] #ruler{display:none}
+h1{font-size:clamp(2.8rem,13vw,6.5rem);letter-spacing:-.04em;text-shadow:0 4px 40px #000}
+h1 span{color:var(--acc)}
+.tag{color:var(--dim);max-width:30ch}
+#play,#again{border:0;border-radius:999px;background:var(--acc);color:#1a1100;font-weight:800;letter-spacing:.06em;
+  padding:.45em 1.7em;font-size:clamp(2.2rem,10vw,4.2rem);box-shadow:0 0 60px #ffb54766;animation:pulse 2s infinite}
+#again{font-size:1.6rem}
+#play:hover,#again:hover{transform:scale(1.05)}
+@keyframes pulse{50%{box-shadow:0 0 90px #ffb547aa}}
+.row{display:flex;gap:.7rem}
+.ghost{background:#ffffff14;border:1px solid #ffffff30;border-radius:999px;padding:.5em 1.1em;backdrop-filter:blur(6px)}
+.ghost:hover{background:#ffffff26}
+
+/* game */
+.hud{display:flex;gap:1rem;align-items:center;justify-content:space-between;width:min(640px,100%);font-weight:700}
+#score{color:var(--acc);font-size:1.5rem}
+.card{width:min(640px,100%);background:#070b18d9;border:1px solid #ffffff24;border-radius:20px;padding:1.2rem;backdrop-filter:blur(10px);display:flex;flex-direction:column;gap:.9rem}
+.card h2{font-size:clamp(1.2rem,5vw,1.8rem)}
+.bar{height:6px;background:#ffffff1f;border-radius:6px;overflow:hidden}
+#tbar{display:block;height:100%;width:100%;background:var(--acc)}
+#ans{width:100%;padding:.8em 1em;border-radius:12px;border:2px solid #ffffff30;background:#0003;color:var(--ink);font-size:1.1rem}
+#ans:focus{outline:0;border-color:var(--acc)}
+#ans.bad{animation:shake .35s;border-color:#ff5d5d}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#chips{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;max-height:28vh;overflow:auto}
+#chips span{background:#ffb54722;border:1px solid #ffb54766;border-radius:999px;padding:.25em .8em;font-size:.9rem}
+#chips span.miss{background:none;border-color:#ffffff30;color:var(--dim)}
+#chips b{color:var(--acc)}
+#next{align-self:center;border:0;border-radius:12px;background:#ffffff1f;padding:.6em 1.6em;font-weight:700}
+#next:hover{background:#ffffff33}
+#final{font-size:clamp(4rem,20vw,9rem);font-weight:800;color:var(--acc);line-height:1}
+
+/* ruler */
+#ruler{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:0 6vw 14px;background:linear-gradient(transparent,#000a)}
+.rail{position:relative;height:10px;background:#ffffff26;border-radius:9px;margin:34px 0 26px}
+#fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:9px;background:linear-gradient(90deg,#6aa8ff,var(--acc));transition:width .6s}
+.rail u{position:absolute;top:-5px;width:2px;height:20px;background:#fff7}
+.rail small{position:absolute;top:22px;left:50%;transform:translateX(-50%);font-size:.7rem;color:var(--dim)}
+#pin{position:absolute;top:-30px;transform:translateX(-50%);font-style:normal;font-weight:800;color:var(--acc);transition:left .6s}
+#pin::after{content:"▼";display:block;font-size:.6rem;text-align:center}
+#rl{text-align:center;font-size:.8rem;color:var(--dim)}
+
+/* modal */
+#modal{position:fixed;inset:0;z-index:20;background:#000a;display:grid;place-items:center;padding:1rem}
+#modal p{color:var(--dim);line-height:1.5}
+#modal code{color:var(--acc)}
+#close{border:0;border-radius:12px;background:var(--acc);color:#1a1100;font-weight:700;padding:.7em;margin-top:.4rem}

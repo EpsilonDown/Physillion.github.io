@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Physcillion · zoom out the universe</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-s="home">
+<div id="map"></div>
+
+<main id="home" class="screen">
+  <h1>Phys<span>cillion</span></h1>
+  <p class="tag">Name rare physics answers. Grow from the Planck scale to the exosphere.</p>
+  <button id="play">PLAY</button>
+  <div class="row">
+    <button class="ghost snd"></button>
+    <button class="ghost" id="info">ⓘ Info</button>
+  </div>
+</main>
+
+<section id="game" class="screen">
+  <header class="hud"><span id="qn"></span><span id="timer"></span><span id="score">0</span><button class="ghost snd"></button></header>
+  <div class="card">
+    <h2 id="prompt"></h2>
+    <div class="bar"><i id="tbar"></i></div>
+    <input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type an answer, press Enter">
+    <div id="chips"></div>
+    <button id="next">Done ✓</button>
+  </div>
+</section>
+
+<section id="end" class="screen">
+  <h2>Final score</h2>
+  <div id="final">0</div>
+  <p id="reach"></p>
+  <button id="again">PLAY AGAIN</button>
+</section>
+
+<footer id="ruler"></footer>
+
+<div id="modal" hidden>
+  <div class="card">
+    <h2>How to play</h2>
+    <p>You get 7 random categories, 25 seconds each. Type as many answers as you can and press Enter.</p>
+    <p>Common answers score low, rare ones score high. Every point zooms the map out, from the Planck scale (0) to the exosphere (7).</p>
+    <p>Questions live in <code>questions.js</code>. Open it in any text editor to add or change them.</p>
+    <button id="close">Got it</button>
+  </div>
+</div>
+
+<script src="questions.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
