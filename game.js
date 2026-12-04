@@ -111,7 +111,7 @@ $("lang").onchange = e => { lang = e.target.value; try { localStorage.pcLang = l
 const show = s => document.body.dataset.s = s;
 function start() {
   const pool = [...(window.PHYSCILLION_QUESTIONS || [])].sort((a, b) => a.q < b.q ? -1 : 1);
-  if (!pool.length) return alert("No questions found. Run update_questions.py");
+  if (!pool.length) return alert("No questions found. Check question_list.js");
   const r = rng(seed);
   for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
   round = pool.slice(0, CFG.perRound).map(q => ({ q: q.q, ko: q.qKo, a: q.a.map(parse) }));
@@ -178,5 +178,6 @@ setScore(0); applyLang();
   const f = window.PHYSCILLION_FILES || []; let n = f.length; const ok = () => $("play").disabled = false;
   if (!n) return ok();
   f.forEach(x => { const s = document.createElement("script"); s.src = "questions/" + x;
-    s.onload = s.onerror = () => --n || ok(); document.head.appendChild(s); });
+    s.onload = () => --n || ok();
+    s.onerror = () => { console.warn("question_list.js: missing file questions/" + x); --n || ok(); }; document.head.appendChild(s); });
 })();
