@@ -110,7 +110,7 @@ $("lang").onchange = e => { lang = e.target.value; try { localStorage.pcLang = l
 /* ---------- Game flow ---------- */
 const show = s => document.body.dataset.s = s;
 function start() {
-  const pool = [...(window.PHYSCILLION_QUESTIONS || [])].sort((a, b) => a.q < b.q ? -1 : 1);
+  const pool = [...(window.PHYSILLION_QUESTIONS || [])].sort((a, b) => a.q < b.q ? -1 : 1);
   if (!pool.length) return alert("No questions found. Check question_list.js");
   const r = rng(seed);
   for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
@@ -175,7 +175,7 @@ $("close").onclick = () => $("modal").hidden = true;
 /* ---------- Init: load every file listed in question_list.js ---------- */
 setScore(0); applyLang();
 (function () {
-  const f = window.PHYSCILLION_FILES || []; let n = f.length; const ok = () => $("play").disabled = false;
+  const f = window.PHYSILLION_FILES || []; let n = f.length; const ok = () => $("play").disabled = false;
   if (!n) return ok();
   f.forEach(x => { const s = document.createElement("script"); s.src = "questions/" + x;
     s.onload = () => --n || ok();
