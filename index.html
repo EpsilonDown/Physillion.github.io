@@ -2,62 +2,63 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Physicillion · zoom out the universe</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b18">
+<title>Physcillion</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-s="home">
 <div id="map"></div>
 
 <main id="home" class="screen">
-  <h1>Physic<span>illion</span></h1>
-  <p class="tag">Name rare physics answers. Grow from the Planck scale to the Galaxy.</p>
-  <button id="play">PLAY</button>
+  <h1>Phys<span>cillion</span></h1>
+  <p class="tag" data-i="tag"></p>
+  <button id="play" data-i="play" disabled></button>
   <div class="row">
     <button class="ghost snd"></button>
-    <button class="ghost" id="info">ⓘ Info</button>
+    <button class="ghost" id="info" data-i="info"></button>
+    <select id="lang" class="ghost" aria-label="Language"><option value="en">English</option><option value="ko">한국어</option></select>
   </div>
+  <p class="seed" id="seed"></p>
 </main>
 
 <section id="game" class="screen">
-  <header class="hud"><span id="qn"></span><span id="timer"></span><span id="score">0</span><button class="ghost snd"></button></header>
+  <header class="hud">
+    <span id="qn"></span>
+    <span><em data-i="time"></em><b id="timer"></b></span>
+    <span><em data-i="scores"></em><b id="score">0</b></span>
+    <button class="ghost snd"></button>
+  </header>
   <div class="card">
     <h2 id="prompt"></h2>
     <div class="bar"><i id="tbar"></i></div>
-    <input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type an answer, press Enter.">
+    <input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div id="gain"></div>
     <div id="chips"></div>
-    <button id="next">Done ✓</button>
+    <button id="next"></button>
   </div>
 </section>
 
 <section id="end" class="screen">
-  <h2>Final score</h2>
+  <h2 data-i="final"></h2>
   <div id="final">0</div>
   <p id="reach"></p>
-  <button id="again">PLAY AGAIN</button>
+  <button id="again" data-i="again"></button>
 </section>
 
 <footer id="ruler"></footer>
 
 <div id="modal" hidden>
   <div class="card">
-    <h2>How to play</h2>
-    <p>You get 7 random categories, 25 seconds each. Type as many answers as you can and press Enter.</p>
-    <p>Common answers score low, rare ones score high. Every point zooms the map out.</p>
-    <p>Each question is its own file in the <code>questions</code> folder. Edit them in any text editor, or copy <code>_TEMPLATE.js</code> to add more.</p>
-    <button id="close">Got it</button>
+    <h2 data-i="how"></h2>
+    <p data-i="h1"></p><p data-i="h2"></p><p data-i="h3"></p><p data-i="h4"></p>
+    <button id="close" data-i="got"></button>
   </div>
 </div>
 
-<!-- QUESTIONS: one file per question. Add or remove lines to change the pool. -->
-<script src="Questions/Physicists_19.js"></script>
-<script src="Questions/Phys_Functions.js"></script>
-<script src="Questions/Phys_Equations.js"></script>
-<script src="Questions/Astro_Objects.js"></script>
-<script src="Questions/Phys_Labs.js"></script>
-<script src="Questions/Phys_Constants.js"></script>
-<script src="Questions/Phys_Inequalities.js"></script>
-<script src="Questions/Phys_Experiments.js"></script>
+<script src="question_list.js"></script>
+<script src="rarity.js"></script>
+<script src="lang.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

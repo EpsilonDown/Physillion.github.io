@@ -1,7 +1,7 @@
 *{box-sizing:border-box;margin:0}
 :root{--ink:#e8eefc;--dim:#8b9bc0;--acc:#ffb547;--bg:#070b18}
 [hidden]{display:none!important}
-html,body{height:100%}
+html,body{height:100%;height:100dvh}
 body{background:var(--bg);color:var(--ink);font-family:ui-rounded,"Segoe UI",system-ui,sans-serif;overflow:hidden}
 button{font:inherit;cursor:pointer;color:inherit}
 
@@ -14,7 +14,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .layer span{font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;color:var(--dim)}
 
 /* screens */
-.screen{position:relative;z-index:5;height:100%;display:none;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;padding:1rem 1rem 120px;text-align:center}
+.screen{position:relative;z-index:5;height:100%;display:none;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;padding:1rem 1rem 160px;text-align:center}
 body[data-s=home] #home,body[data-s=game] #game,body[data-s=end] #end{display:flex}
 /* game panel sits at the top so the map's centre stays visible */
 #game{justify-content:flex-start;gap:.5rem;padding-top:.8rem}
@@ -27,7 +27,7 @@ h1 span{color:var(--acc)}
 #again{font-size:1.6rem}
 #play:hover,#again:hover{transform:scale(1.05)}
 @keyframes pulse{50%{box-shadow:0 0 90px #ffb547aa}}
-.row{display:flex;gap:.7rem}
+.row{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center}
 .ghost{background:#ffffff14;border:1px solid #ffffff30;border-radius:999px;padding:.5em 1.1em;backdrop-filter:blur(6px)}
 .ghost:hover{background:#ffffff26}
 
@@ -53,7 +53,7 @@ h1 span{color:var(--acc)}
 
 /* ruler */
 #ruler{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:0 6vw 14px;background:linear-gradient(transparent,#000a)}
-.rail{position:relative;height:10px;background:#ffffff26;border-radius:9px;margin:34px 0 26px}
+.rail{position:relative;height:10px;background:#ffffff26;border-radius:9px;margin:30px 0 40px}
 #fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:9px;background:linear-gradient(90deg,#6aa8ff,var(--acc));transition:width .6s}
 .rail u{position:absolute;top:-5px;width:2px;height:20px;background:#fff7}
 .rail small{position:absolute;top:22px;left:50%;transform:translateX(-50%);font-size:.7rem;color:var(--dim)}
@@ -66,3 +66,48 @@ h1 span{color:var(--acc)}
 #modal p{color:var(--dim);line-height:1.5}
 #modal code{color:var(--acc)}
 #close{border:0;border-radius:12px;background:var(--acc);color:#1a1100;font-weight:700;padding:.7em;margin-top:.4rem}
+
+/* v3 additions */
+#play:disabled{opacity:.5;animation:none;cursor:wait}
+select.ghost{font:inherit;color:var(--ink)}select.ghost option{color:#111}
+.seed{color:var(--dim);font-size:.8rem}
+.hud{flex-wrap:wrap;justify-content:center;gap:.3rem .9rem}
+.hud em{font-style:normal;color:var(--dim);font-weight:600;font-size:.8rem}
+.hud .snd{padding:.2em .7em;font-size:.8rem}
+#timer{font-variant-numeric:tabular-nums}
+#gain{min-height:1.7em;font-size:1.25rem;font-weight:800;letter-spacing:.02em}
+#gain i{font-style:normal;font-size:.9rem;font-weight:700}
+#gain.pop{animation:pop .45s ease-out}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+#chips i{font-style:normal;font-size:.7rem;opacity:.8}
+.rail .mx{position:absolute;right:0;top:-24px;font-size:.7rem;color:var(--dim)}
+.log{position:relative;height:24px;border-top:1px solid #fff4}
+.log u{position:absolute;top:0;width:1px;height:4px;background:#fff6}
+.log u.M{height:9px;background:#fffb}
+.log small{position:absolute;top:11px;left:50%;transform:translateX(-50%);font-size:.58rem;color:var(--dim);white-space:nowrap}
+#cap{text-align:center;font-size:.65rem;color:var(--dim);margin:2px 0 4px;letter-spacing:.08em}
+@media(max-width:560px){.log small{font-size:.5rem}}
+
+/* v4 mobile */
+body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;overscroll-behavior:none;-webkit-text-size-adjust:100%;user-select:none;-webkit-user-select:none}
+#ans{font-size:16px;user-select:text;-webkit-user-select:text} /* 16px stops iOS zooming on focus */
+button,select{min-height:44px}
+.screen{overflow-y:auto;padding-left:max(1rem,env(safe-area-inset-left));padding-right:max(1rem,env(safe-area-inset-right));padding-top:max(.8rem,env(safe-area-inset-top))}
+#ruler{padding-left:max(6vw,env(safe-area-inset-left));padding-right:max(6vw,env(safe-area-inset-right));padding-bottom:max(10px,env(safe-area-inset-bottom))}
+#modal{padding:max(1rem,env(safe-area-inset-top)) 1rem}
+#modal .card{max-height:88dvh;overflow-y:auto}
+@media(max-width:560px){
+  .hud{font-size:.85rem;gap:.2rem .7rem}#score{font-size:1.15rem}
+  #game .card{padding:.6rem .7rem;border-radius:16px}
+  #chips{max-height:16dvh}#chips span{font-size:.8rem}
+  #gain{font-size:1.1rem;min-height:1.5em}
+  .screen{padding-bottom:150px}
+  .ghost{padding:.4em .9em}
+  #rl{font-size:.7rem}
+}
+@media(max-height:520px){
+  .log,#cap{display:none}.screen{padding-bottom:70px}
+  #home,#end{justify-content:flex-start;gap:.6rem}
+  h1{font-size:2.2rem}#play{font-size:1.8rem}#final{font-size:3.5rem}
+}
+@media(prefers-reduced-motion:reduce){.layer{transition-duration:.01s}#play{animation:none}}
