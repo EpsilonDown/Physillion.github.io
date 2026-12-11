@@ -110,3 +110,18 @@ button,select{min-height:44px}
 .log small{position:absolute;top:19px;left:50%;transform:translateX(-50%);font-size:.58rem;color:var(--dim);white-space:nowrap}
 #pin{position:absolute;top:-26px;transform:translateX(-50%);font-style:normal;font-weight:800;color:var(--acc);transition:left .6s}
 #pin::after{content:"▼";display:block;font-size:.6rem;text-align:center;line-height:1}
+
+/* v6: random play button, fast timer */
+.playrow{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap}
+#rand{border:2px solid var(--acc);background:#0000;color:var(--acc);border-radius:999px;font-weight:800;letter-spacing:.06em;padding:.6em 1.3em;font-size:1rem}
+#rand:hover{background:#ffb54722}
+#timer.fast{color:#ff8a8a}
+@media(max-width:560px){#play{padding:.45em 1.1em}#rand{padding:.55em 1em;font-size:.9rem}}
+
+/* v7: readable map labels + Korean text */
+.layer>div{position:absolute;inset:0;display:grid;place-items:center}
+.layer h3,.layer span{position:absolute;left:0;right:0;margin:0;text-transform:none}   /* keep "m" = metres, not "M" */
+.layer h3{bottom:calc(9.6rem + env(safe-area-inset-bottom,0px))}                          /* label sits above the ruler, away from buttons */
+.layer span{bottom:calc(8.2rem + env(safe-area-inset-bottom,0px));letter-spacing:.12em}
+html[lang="ko"] *{letter-spacing:normal!important}                                        /* spaced-out letters break Hangul */
+@media(max-height:520px){.layer h3,.layer span{display:none}}
