@@ -154,7 +154,7 @@ async function submit() { // look the answer up on Wikipedia
     const T = tierFor(r.views), c = T.color;
     $("chips").insertAdjacentHTML("beforeend",
       `<span style="border-color:${c}99;background:${c}22">${r.title} <b style="color:${c}">+${T.points}</b> <i>${T.code}</i></span>`);
-    say(`<b>+${T.points}</b> <i>${T.code} · ${lang === "ko" ? T.ko : T.name} · ${Math.round(r.views).toLocaleString()} ${t("views")}</i>`, c);
+    say(`<b>+${T.points}</b> <i>${T.code} · ${lang === "ko" ? T.ko : T.name}</i>`, c);
     beep(380 + T.points / 3); setScore(Math.min(CFG.max, score + T.points));
   } catch (e) { if (qi === myQ) bad(t("neterr")); }
   finally { busy = false; }
