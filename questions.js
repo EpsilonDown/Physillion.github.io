@@ -9,11 +9,11 @@ window.PHYSILLION_QUESTIONS = [
   { en: "Name a physicist born before 18th century", ko: "18세기 전에 태어난 물리학자 이름 대기",
     keywords: ["physicist", /\b(180[1-9]|18[1-9]\d|1900) births\b/i] },   // "1879 births" category
   { en: "Name a physicists born in the 18th century", ko: "18세기에 태어난 물리학자 이름 대기",
-    keywords: ["physicist", /\b(180[1-9]|18[1-9]\d|1900) births\b/i] },   // "1879 births" category
+    keywords: ["physicist", /\b(170[1-9]|17[1-9]\d|1800) births\b/i] },   // "1879 births" category
   { en: "Name a physicists born in the 19th century", ko: "19세기에 태어난 물리학자 이름 대기",
     keywords: ["physicist", /\b(180[1-9]|18[1-9]\d|1900) births\b/i] },   // "1879 births" category
   { en: "Name a physicists born in the 20th century", ko: "20세기에 태어난 물리학자 이름 대기",
-    keywords: ["physicist", /\b(180[1-9]|18[1-9]\d|1900) births\b/i] },   // "1879 births" category
+    keywords: ["physicist", /\b(190[1-9]|19[1-9]\d|2000) births\b/i] },   // "1879 births" category
   { en: "Name a physics equation", ko: "물리학 방정식 하나 대기",
     keywords: ["equation|formula|law|equivalence", "physic|mechanic|relativ|electromagnet|thermodynam|quantum|gravit"] },
    { en: "Name a physics theory", ko: "물리학 이론 하나 대기",
