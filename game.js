@@ -3,6 +3,7 @@ const CFG = {
   perRound: 7, seconds: 25,
   max: 5500,                                      // score range 0..max
   zoom: 6,                                        // scale step between map scenes
+  speedup: 2,                                     // timer speed after a correct answer
   autoNextMs: 1000,                               // auto "Next" after a question ends
   gainMs: 1300,                                   // how long "+score tier" stays visible
   steps: [0, 350, 900, 1600, 2400, 3300, 4350, 5500] // score needed for map stage 0..7
@@ -11,7 +12,7 @@ const SIZES = [["~10⁻³⁵ m", "∿"], ["~10⁻¹⁰ m", "⚛"], ["~10⁻¹⁵
                ["~10 m", "🌳"], ["~500 m", "🗼"], ["~10⁶ m", "🗺"], ["~10⁷ m", "🛰"]];
 const $ = id => document.getElementById(id);
 const TIERS = window.PHYSILLION_TIERS || {};
-let lang = "en", sound = true, ac, score = 0, stage = -1, round = [], qi = 0, found = [], end = 0, timer, live = false, adv, gt;
+let lang = "en", sound = true, ac, score = 0, stage = -1, round = [], qi = 0, found = [], left = 0, last = 0, rate = 1, timer, live = false, adv, gt;
 try { lang = localStorage.pcLang || "en"; sound = localStorage.pcSound !== "off"; } catch (e) {}
 if (!I18N[lang]) lang = "en";
 const seed = new URLSearchParams(location.search).get("seed") || new Date().toISOString().slice(0, 10); // UTC day
@@ -90,10 +91,12 @@ $("lang").onchange = e => { lang = e.target.value; try { localStorage.pcLang = l
 
 /* ---------- Game flow ---------- */
 const show = s => document.body.dataset.s = s;
-function start() {
+let lastRand = false;
+function start(rand) { // rand = true: completely random questions, ignores the daily seed
+  lastRand = !!rand;
   const pool = [...(window.PHYSILLION_QUESTIONS || [])].sort((a, b) => a.en < b.en ? -1 : 1);
   if (!pool.length) return alert("No questions found. Check questions.js");
-  const r = rng(seed);
+  const r = rng(rand ? Math.random() + ":" + Date.now() : seed);
   for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
   round = pool.slice(0, CFG.perRound).map(q => ({ q: q.en, ko: q.ko, keywords: q.keywords }));
   qi = 0; stage = -1; setScore(0); show("game"); ask();
@@ -105,14 +108,15 @@ function ask() {
   $("prompt").textContent = lang === "ko" && r.ko ? r.ko : r.q;
   $("chips").innerHTML = ""; $("gain").innerHTML = ""; $("next").textContent = t("done");
   const i = $("ans"); i.disabled = false; i.value = ""; i.focus();
-  end = Date.now() + CFG.seconds * 1000;
+  left = CFG.seconds * 1000; last = Date.now(); rate = 1; $("timer").classList.remove("fast");
   clearInterval(timer); timer = setInterval(tick, 200); tick();
 }
-function tick() {
-  const l = Math.max(0, end - Date.now()), s = Math.ceil(l / 1000);
-  $("timer").textContent = s + "s"; $("tbar").style.width = l / CFG.seconds / 10 + "%";
-  if (l > 0 && l < 5000 && tick.s !== s) { tick.s = s; beep(300, .05, "square"); }
-  if (!l) finish();
+function tick() { // "left" is game time; it drains `rate` times faster after a correct answer
+  const n = Date.now(); left = Math.max(0, left - (n - last) * rate); last = n;
+  const s = Math.ceil(left / 1000);
+  $("timer").textContent = s + "s"; $("tbar").style.width = left / CFG.seconds / 10 + "%";
+  if (left > 0 && left < 5000 && tick.s !== s) { tick.s = s; beep(300, .05, "square"); }
+  if (!left) finish();
 }
 function finish() {
   if (!live) return;
@@ -156,12 +160,15 @@ async function submit() { // look the answer up on Wikipedia
       `<span style="border-color:${c}99;background:${c}22">${r.title} <b style="color:${c}">+${T.points}</b> <i>${T.code}</i></span>`);
     say(`<b>+${T.points}</b> <i>${T.code} · ${lang === "ko" ? T.ko : T.name}</i>`, c);
     beep(380 + T.points / 3); setScore(Math.min(CFG.max, score + T.points));
+    if (live) { tick(); rate = CFG.speedup; $("timer").classList.add("fast"); } // timer now runs twice as fast
   } catch (e) { if (qi === myQ) bad(t("neterr")); }
   finally { busy = false; }
 }
 $("ans").onkeydown = e => { if (e.key === "Enter") e.isComposing ? setTimeout(submit, 50) : submit(); }; // Korean IME safe
 $("next").onclick = () => live ? finish() : advance();
-$("play").onclick = $("again").onclick = start;
+$("play").onclick = () => start(false);
+$("rand").onclick = () => start(true);
+$("again").onclick = () => start(lastRand);
 $("info").onclick = () => $("modal").hidden = false;
 $("close").onclick = () => $("modal").hidden = true;
 
