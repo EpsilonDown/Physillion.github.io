@@ -2,6 +2,7 @@
 const CFG = {
   perRound: 7, seconds: 25,
   max: 5500,                                      // score range 0..max
+  zoom: 6,                                        // scale step between map scenes
   autoNextMs: 1000,                               // auto "Next" after a question ends
   gainMs: 1300,                                   // how long "+score tier" stays visible
   steps: [0, 350, 900, 1600, 2400, 3300, 4350, 5500] // score needed for map stage 0..7
@@ -40,19 +41,19 @@ const soundLabel = () => document.querySelectorAll(".snd").forEach(b => b.textCo
 document.querySelectorAll(".snd").forEach(b => b.onclick = () => {
   sound = !sound; try { localStorage.pcSound = sound ? "on" : "off"; } catch (e) {} soundLabel(); beep(600); });
 
-/* ---------- Map (zooming out) ---------- */
+/* ---------- Map (zooming out). Light vector art only; far-away scenes are not rendered ---------- */
+const art = i => `<svg viewBox="-50 -50 100 100" fill="none" stroke="currentColor" stroke-width=".8">${
+  Array.from({ length: i + 2 }, (_, k) => `<circle r="${6 + k * 38 / (i + 1)}"/>`).join("")}<circle r="2.5" fill="currentColor" stroke="none"/></svg>`;
 $("map").innerHTML = SIZES.map((s, i) =>
   `<div class="layer" style="z-index:${20 - i};background:radial-gradient(circle at 50% 45%,hsl(${240 - i * 28} 55% ${16 + i * 4}%),hsl(${240 - i * 28} 60% 5%))">
-     <div><b>${s[1]}</b><h3></h3><span></span></div></div>`).join("");
+     <div><div class="art">${art(i)}</div><h3></h3><span></span></div></div>`).join("");
 
-/* ---------- Ruler: score bar + logarithmic length-scale milestones (visual only) ---------- */
+/* ---------- Ruler: ONE logarithmic length scale, 10^-35 m .. 10^20 m. The pin follows the score (0..max) ---------- */
 const sup = n => String(n).replace(/-/g, "⁻").replace(/\d/g, d => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]);
 let logRow = "";
 for (let e = -35; e <= 20; e++) { const M = e % 5 === 0;
   logRow += `<u class="${M ? "M" : ""}" style="left:${(e + 35) / 55 * 100}%">${M ? `<small>10${sup(e)}</small>` : ""}</u>`; }
-$("ruler").innerHTML =
-  `<div class="rail"><i id="fill"></i>${CFG.steps.map((x, i) => `<u style="left:${x / CFG.max * 100}%"><small>${i}</small></u>`).join("")}<em id="pin">0</em><span class="mx">${CFG.max}</span></div>
-   <div class="log">${logRow}</div><p id="cap"></p><p id="rl"></p>`;
+$("ruler").innerHTML = `<div class="log"><i id="fill"></i><em id="pin">0</em>${logRow}</div><p id="cap"></p><p id="rl"></p>`;
 const rl = () => $("rl").textContent = `${t("stage")} ${stage} · ${t("stages")[stage]} · ${SIZES[stage][0]}`;
 function setScore(s) {
   score = s; let st = 0; CFG.steps.forEach((x, i) => { if (s >= x) st = i; });
@@ -61,8 +62,15 @@ function setScore(s) {
   if (st !== stage) {
     if (stage >= 0) beep(660 + st * 60, .3);
     stage = st;
-    [...$("map").children].forEach((l, i) => { // zoom out: old scenes shrink, the next scene shrinks into view
-      l.style.transform = `scale(${Math.pow(7, Math.max(-2, Math.min(i - st, 2)))})`; l.style.opacity = i < st ? 0 : 1; });
+    [...$("map").children].forEach((l, i) => { // zoom out: old scene shrinks, next scene shrinks into view
+      const d = i - st;
+      l.style.transform = `scale(${Math.pow(CFG.zoom, Math.max(-1, Math.min(d, 1)))})`;
+      l.style.opacity = i < st ? 0 : 1;
+      clearTimeout(l._t);
+      if (d > 1) l.style.visibility = "hidden";                       // hidden behind the others: do not render
+      else if (d >= -1) l.style.visibility = "visible";
+      else l._t = setTimeout(() => l.style.visibility = "hidden", 1900); // after it has faded out
+    });
     rl();
   }
 }
