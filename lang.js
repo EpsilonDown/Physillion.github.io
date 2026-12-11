@@ -14,8 +14,8 @@ const I18N = {
     h3: "Everyone gets the same 7 categories each day (seed = UTC date).",
     h4: "Questions live in <code>questions.js</code>; tiers and popularity thresholds live in <code>rarity.js</code>. An internet connection is needed.",
     stage: "Stage", place: "placeholder", scale: "Length scale (m, log) · score 0–5500",
-    check: "Checking Wikipedia…", nopage: "No Wikipedia page found", nofit: "“{t}” doesn't fit this category",
-    dup: "Already found", neterr: "Can't reach Wikipedia", views: "views/mo",
+    check: "Checking…", nopage: "Can't seem to find it...", nofit: "“{t}” doesn't fit this category",
+    dup: "Already found", neterr: "Can't seem to find it...",
     stages: ["Planck scale", "Atomic", "Subatomic", "Microscopic", "Classic", "Gigantic", "Continental", "Exosphere"]
   },
   ko: {
@@ -32,8 +32,8 @@ const I18N = {
     h3: "매일 모든 사람이 같은 7개 주제를 받습니다",
     h4: "문제는 <code>questions.js</code>, 등급과 인기도 기준은 <code>rarity.js</code>에 있습니다. 인터넷 연결이 필요합니다.",
     stage: "단계", place: "임시 이미지", scale: "길이 규모 (m, 로그) · 점수 0–5500",
-    check: "위키백과 확인 중…", nopage: "위키백과 문서를 찾을 수 없습니다", nofit: "“{t}”은(는) 이 주제에 맞지 않습니다",
-    dup: "이미 찾은 답입니다", neterr: "위키백과에 연결할 수 없습니다", views: "조회/월",
+    check: "위키백과 확인 중…", nopage: "찾을 수 없습니다...", nofit: "“{t}”은(는) 이 주제에 맞지 않습니다",
+    dup: "이미 찾은 답입니다", neterr: "찾을 수 없습니다...",
     stages: ["플랑크 크기", "원자 크기", "아원자 크기", "미시 세계", "고전 세계", "거대 세계", "대륙", "궤도"]
   }
 };
