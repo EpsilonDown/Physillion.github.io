@@ -3,7 +3,7 @@ const I18N = {
   en: {
     title: "Physillion",
     tag: "Name rare physics answers. Grow from the Planck scale to the exosphere.",
-    play: "PLAY", random: "RANDOM" info: "ⓘ Info", soundOn: "🔊 Sound on", soundOff: "🔇 Sound off",
+    play: "PLAY", random: "RANDOM", info: "ⓘ Info", soundOn: "🔊 Sound on", soundOff: "🔇 Sound off",
     seed: "Today's seed", ph: "Type an answer, press Enter",
     time: "Time Left: ", scores: "Scores: ", q: "Question",
     done: "Done ✓", next: "Next →", results: "See results →",
@@ -21,7 +21,7 @@ const I18N = {
   ko: {
     title: "Physillion · 본격 물리학 지식 테스트",
     tag: "희귀한 답을 말할수록 더 많은 점수를 얻을 수 있습니다. 플랑크 단위에서 우주까지!",
-    play: "플레이", random: "랜덤" info: "ⓘ 정보", soundOn: "🔊 소리 켬", soundOff: "🔇 소리 끔",
+    play: "플레이", random: "랜덤", info: "ⓘ 정보", soundOn: "🔊 소리 켬", soundOff: "🔇 소리 끔",
     seed: "오늘의 시드", ph: "답을 입력하고 Enter를 누르세요",
     time: "남은 시간: ", scores: "점수: ", q: "문제",
     done: "완료 ✓", next: "다음 →", results: "결과 보기 →",
