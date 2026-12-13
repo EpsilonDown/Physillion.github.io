@@ -6,10 +6,12 @@
                 "a|b|c"  -> a string: matches if ANY of a, b, c appears (case-insensitive, partial words ok)
                 /regex/i -> a regular expression (do not use the g flag) */
 window.PHYSILLION_QUESTIONS = [
-  { en: "Name a physicist born before 18th century", ko: "18세기 전에 태어난 물리학자 이름 대기",
-    keywords: ["physicist", /\b(180[1-9]|18[1-9]\d|1900) births\b/i] },   // "1879 births" category
+  { en: "Name a physicist born before 17th century", ko: "17세기 이전에 태어난 물리학자 이름 대기",
+    keywords: ["physicist|natural philosopher",/\b(?:1[0-5]\d\d|1600|\d{1,3}) births\b|\bBC births\b/i] },   // "1879 births" category
+   { en: "Name a physicists born in the 17th century", ko: "17세기에 태어난 물리학자 이름 대기",
+    keywords: ["physicist|natural philosopher", /\b(160[1-9]|16[1-9]\d|1700) births\b/i] }, 
   { en: "Name a physicists born in the 18th century", ko: "18세기에 태어난 물리학자 이름 대기",
-    keywords: ["physicist", /\b(170[1-9]|17[1-9]\d|1800) births\b/i] },   // "1879 births" category
+    keywords: ["physicist|natural philosopher", /\b(170[1-9]|17[1-9]\d|1800) births\b/i] }, 
   { en: "Name a physicists born in the 19th century", ko: "19세기에 태어난 물리학자 이름 대기",
     keywords: ["physicist", /\b(180[1-9]|18[1-9]\d|1900) births\b/i] },   // "1879 births" category
   { en: "Name a physicists born in the 20th century", ko: "20세기에 태어난 물리학자 이름 대기",
