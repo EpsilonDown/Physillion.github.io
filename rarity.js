@@ -6,5 +6,6 @@ window.PHYSILLION_TIERS = {
   R: { code: "R", name: "Rare",      ko: "희귀",   points: 200,  minViews: 50000,  color: "#4fc3f7" },
   L: { code: "L", name: "Legendary", ko: "전설",   points: 400,  minViews: 15000,  color: "#ffb547" },
   F: { code: "F", name: "Fabled",    ko: "설화",   points: 800,  minViews: 4000,   color: "#d779ff" },
-  M: { code: "M", name: "Mythic",    ko: "신화",   points: 1000, minViews: 0,      color: "#ff5470" }
+  M: { code: "M", name: "Mythic",    ko: "신화",   points: 1000, minViews: 1000,   color: "#ff5470" },
+  O: { code: "O", name: "One in a Physillion", ko: "1몰 분의 일", points: 2000, minViews: 0, color: "#ffffff" }
 };
