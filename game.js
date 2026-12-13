@@ -1,18 +1,18 @@
 /* ---------- Settings (tweak freely) ---------- */
 const CFG = {
   perRound: 7, seconds: 25,
-  max: 5500,                                      // score range 0..max
+  max: 8000,                                      // score range 0..max
   zoom: 6,                                        // scale step between map scenes
-  speedup: 2,                                     // timer speed after a correct answer
+  afterAnswer: 3,                                 // seconds left on the timer after each correct answer
   autoNextMs: 1000,                               // auto "Next" after a question ends
   gainMs: 1300,                                   // how long "+score tier" stays visible
-  steps: [0, 350, 900, 1600, 2400, 3300, 4350, 5500] // score needed for map stage 0..7
+  steps: [0, 300, 700, 1300, 2000, 2900, 4000, 5300, 6600, 8000] // score needed to reach map stages 1..10
 };
-const SIZES = [["~10⁻³⁵ m", "∿"], ["~10⁻¹⁰ m", "⚛"], ["~10⁻¹⁵ m", "✺"], ["~10⁻⁶ m", "🦠"],
-               ["~10 m", "🌳"], ["~500 m", "🗼"], ["~10⁶ m", "🗺"], ["~10⁷ m", "🛰"]];
+const SIZES = [["~10⁻³⁵ m", -35], ["~10⁻²⁰ m", -20], ["~10⁻¹⁰ m", -10], ["~10⁻⁵ m", -5], ["~1 m", 0],
+               ["~10³ m", 3], ["~10⁶ m", 6], ["~10¹² m", 12], ["~10¹⁵ m", 15], ["~10²⁰ m", 20]]; // [label, exponent of metres]
 const $ = id => document.getElementById(id);
 const TIERS = window.PHYSILLION_TIERS || {};
-let lang = "en", sound = true, ac, score = 0, stage = -1, round = [], qi = 0, found = [], left = 0, last = 0, rate = 1, timer, live = false, adv, gt;
+let lang = "en", sound = true, ac, score = 0, stage = -1, round = [], qi = 0, found = [], left = 0, last = 0, timer, live = false, adv, gt;
 try { lang = localStorage.pcLang || "en"; sound = localStorage.pcSound !== "off"; } catch (e) {}
 if (!I18N[lang]) lang = "en";
 const seed = new URLSearchParams(location.search).get("seed") || new Date().toISOString().slice(0, 10); // UTC day
@@ -38,6 +38,15 @@ function beep(f, d = .12, type = "sine") {
     g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + d);
     o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + d); } catch (e) {}
 }
+const NOTES = { 5: 523.25, 4: 587.33, 3: 659.25, 2: 783.99, 1: 880 }; // C D E G A: pentatonic climb as time runs out
+function mallet(f, d = .55) { // soft marimba-like note: fundamental + two quickly fading overtones
+  if (!sound) return;
+  try { ac = ac || new AudioContext(); const t0 = ac.currentTime, g = ac.createGain();
+    g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(.22, t0 + .008); g.gain.exponentialRampToValueAtTime(.001, t0 + d);
+    g.connect(ac.destination);
+    [[1, 1], [4, .25], [10, .08]].forEach(([m, a]) => { const o = ac.createOscillator(), h = ac.createGain();
+      o.frequency.value = f * m; h.gain.value = a; o.connect(h); h.connect(g); o.start(t0); o.stop(t0 + d); }); } catch (e) {}
+}
 const soundLabel = () => document.querySelectorAll(".snd").forEach(b => b.textContent = t(sound ? "soundOn" : "soundOff"));
 document.querySelectorAll(".snd").forEach(b => b.onclick = () => {
   sound = !sound; try { localStorage.pcSound = sound ? "on" : "off"; } catch (e) {} soundLabel(); beep(600); });
@@ -46,7 +55,7 @@ document.querySelectorAll(".snd").forEach(b => b.onclick = () => {
 const art = i => `<svg viewBox="-50 -50 100 100" fill="none" stroke="currentColor" stroke-width=".8">${
   Array.from({ length: i + 2 }, (_, k) => `<circle r="${6 + k * 38 / (i + 1)}"/>`).join("")}<circle r="2.5" fill="currentColor" stroke="none"/></svg>`;
 $("map").innerHTML = SIZES.map((s, i) =>
-  `<div class="layer" style="z-index:${20 - i};background:radial-gradient(circle at 50% 45%,hsl(${240 - i * 28} 55% ${16 + i * 4}%),hsl(${240 - i * 28} 60% 5%))">
+  `<div class="layer" style="z-index:${20 - i};background:radial-gradient(circle at 50% 45%,hsl(${240 - i * 24} 55% ${14 + i * 3.5}%),hsl(${240 - i * 24} 60% 5%))">
      <div><div class="art">${art(i)}</div><h3></h3><span></span></div></div>`).join("");
 
 /* ---------- Ruler: ONE logarithmic length scale, 10^-35 m .. 10^20 m. The pin follows the score (0..max) ---------- */
@@ -55,10 +64,14 @@ let logRow = "";
 for (let e = -35; e <= 20; e++) { const M = e % 5 === 0;
   logRow += `<u class="${M ? "M" : ""}" style="left:${(e + 35) / 55 * 100}%">${M ? `<small>10${sup(e)}</small>` : ""}</u>`; }
 $("ruler").innerHTML = `<div class="log"><i id="fill"></i><em id="pin">0</em>${logRow}</div><p id="cap"></p><p id="rl"></p>`;
-const rl = () => $("rl").textContent = `${t("stage")} ${stage} · ${t("stages")[stage]} · ${SIZES[stage][0]}`;
+const rl = () => $("rl").textContent = `${t("stage")} ${stage + 1} · ${t("stages")[stage]} · ${SIZES[stage][0]}`;
+const EXPS = SIZES.map(z => z[1]);
+const pinPct = (s, k) => { const a = CFG.steps[k], b = CFG.steps[k + 1];
+  const e = b === undefined ? EXPS[k] : EXPS[k] + (s - a) / (b - a) * (EXPS[k + 1] - EXPS[k]);
+  return (e + 35) / 55 * 100; };
 function setScore(s) {
   score = s; let st = 0; CFG.steps.forEach((x, i) => { if (s >= x) st = i; });
-  const p = s / CFG.max * 100;
+  const p = pinPct(s, st);
   $("fill").style.width = p + "%"; $("pin").style.left = p + "%"; $("pin").textContent = s; $("score").textContent = s;
   if (st !== stage) {
     if (stage >= 0) beep(660 + st * 60, .3);
@@ -83,7 +96,7 @@ function applyLang() {
   document.querySelectorAll("[data-i]").forEach(e => e.innerHTML = t(e.dataset.i).replace("{tiers}", tierList()));
   $("ans").placeholder = t("ph"); $("lang").value = lang; $("cap").textContent = t("scale");
   $("seed").textContent = `${t("seed")}: ${seed}`;
-  [...$("map").children].forEach((l, i) => { l.querySelector("h3").textContent = `${i} · ${t("stages")[i]}`;
+  [...$("map").children].forEach((l, i) => { l.querySelector("h3").textContent = `${i + 1} · ${t("stages")[i]}`;
     l.querySelector("span").textContent = `${SIZES[i][0]} · ${t("place")}`; });
   soundLabel(); if (stage >= 0) rl();
 }
@@ -91,9 +104,7 @@ $("lang").onchange = e => { lang = e.target.value; try { localStorage.pcLang = l
 
 /* ---------- Game flow ---------- */
 const show = s => document.body.dataset.s = s;
-let lastRand = false;
 function start(rand) { // rand = true: completely random questions, ignores the daily seed
-  lastRand = !!rand;
   const pool = [...(window.PHYSILLION_QUESTIONS || [])].sort((a, b) => a.en < b.en ? -1 : 1);
   if (!pool.length) return alert("No questions found. Check questions.js");
   const r = rng(rand ? Math.random() + ":" + Date.now() : seed);
@@ -108,14 +119,14 @@ function ask() {
   $("prompt").textContent = lang === "ko" && r.ko ? r.ko : r.q;
   $("chips").innerHTML = ""; $("gain").innerHTML = ""; $("next").textContent = t("done");
   const i = $("ans"); i.disabled = false; i.value = ""; i.focus();
-  left = CFG.seconds * 1000; last = Date.now(); rate = 1; $("timer").classList.remove("fast");
+  left = CFG.seconds * 1000; last = Date.now();
   clearInterval(timer); timer = setInterval(tick, 200); tick();
 }
-function tick() { // "left" is game time; it drains `rate` times faster after a correct answer
-  const n = Date.now(); left = Math.max(0, left - (n - last) * rate); last = n;
+function tick() { // "left" = time remaining
+  const n = Date.now(); left = Math.max(0, left - (n - last)); last = n;
   const s = Math.ceil(left / 1000);
   $("timer").textContent = s + "s"; $("tbar").style.width = left / CFG.seconds / 10 + "%";
-  if (left > 0 && left < 5000 && tick.s !== s) { tick.s = s; beep(300, .05, "square"); }
+  if (left > 0 && left < 5000 && tick.s !== s) { tick.s = s; mallet(NOTES[s]); }
   if (!left) finish();
 }
 function finish() {
@@ -128,7 +139,7 @@ function advance() {
   clearTimeout(adv);
   if (++qi >= round.length) {
     $("final").textContent = score;
-    $("reach").textContent = t("reach").replace("{n}", stage).replace("{s}", t("stages")[stage]);
+    $("reach").textContent = t("reach").replace("{n}", stage + 1).replace("{s}", t("stages")[stage]);
     show("end"); beep(880, .4); return;
   }
   ask();
@@ -160,7 +171,7 @@ async function submit() { // look the answer up on Wikipedia
       `<span style="border-color:${c}99;background:${c}22">${r.title} <b style="color:${c}">+${T.points}</b> <i>${T.code}</i></span>`);
     say(`<b>+${T.points}</b> <i>${T.code} · ${lang === "ko" ? T.ko : T.name}</i>`, c);
     beep(380 + T.points / 3); setScore(Math.min(CFG.max, score + T.points));
-    if (live) { tick(); rate = CFG.speedup; $("timer").classList.add("fast"); } // timer now runs twice as fast
+    if (live) { left = CFG.afterAnswer * 1000; last = Date.now(); tick(); } // timer is set to 3 s
   } catch (e) { if (qi === myQ) bad(t("neterr")); }
   finally { busy = false; }
 }
@@ -168,7 +179,7 @@ $("ans").onkeydown = e => { if (e.key === "Enter") e.isComposing ? setTimeout(su
 $("next").onclick = () => live ? finish() : advance();
 $("play").onclick = () => start(false);
 $("rand").onclick = () => start(true);
-$("again").onclick = () => start(lastRand);
+$("again").onclick = () => start(true);
 $("info").onclick = () => $("modal").hidden = false;
 $("close").onclick = () => $("modal").hidden = true;
 
