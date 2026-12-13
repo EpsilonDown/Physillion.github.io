@@ -125,3 +125,6 @@ button,select{min-height:44px}
 .layer span{bottom:calc(8.2rem + env(safe-area-inset-bottom,0px));letter-spacing:.12em}
 html[lang="ko"] *{letter-spacing:normal!important}                                        /* spaced-out letters break Hangul */
 @media(max-height:520px){.layer h3,.layer span{display:none}}
+
+/* v8: longer end-screen button label fits on one line */
+#again{font-size:clamp(1rem,4.6vw,1.6rem);white-space:nowrap;padding:.5em 1.2em}
