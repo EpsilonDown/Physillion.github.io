@@ -20,9 +20,11 @@
   <div class="row">
     <button class="ghost snd"></button>
     <button class="ghost" id="info" data-i="info"></button>
+    <button class="ghost" id="login"></button>
     <select id="lang" class="ghost" aria-label="Language"><option value="en">English</option><option value="ko">한국어</option></select>
   </div>
   <p class="seed" id="seed"></p>
+  <p class="seed" id="who"></p>
 </main>
 
 <section id="game" class="screen">
@@ -46,6 +48,13 @@
   <h2 data-i="final"></h2>
   <div id="final">0</div>
   <p id="reach"></p>
+  <pre id="sharetext"></pre>
+  <div class="row">
+    <button id="shareBtn" class="ghost" data-i="share"></button>
+    <button id="copyBtn" class="ghost" data-i="copy"></button>
+    <a id="xBtn" class="ghost" data-i="shareX" target="_blank" rel="noopener"></a>
+  </div>
+  <p id="streakEnd"></p>
   <button id="again" data-i="again"></button>
 </section>
 
@@ -59,9 +68,20 @@
   </div>
 </div>
 
+<div id="loginbox" hidden>
+  <div class="card">
+    <h2 data-i="loginT"></h2>
+    <p data-i="loginP"></p>
+    <input id="uname" maxlength="20" autocomplete="nickname" spellcheck="false">
+    <button id="loginGo" data-i="loginGo"></button>
+    <button id="loginX" class="ghost" data-i="cancel"></button>
+  </div>
+</div>
+
 <script src="questions.js"></script>
 <script src="rarity.js"></script>
 <script src="wiki.js"></script>
+<script src="account.js"></script>
 <script src="lang.js"></script>
 <script src="game.js"></script>
 </body>

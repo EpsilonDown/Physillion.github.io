@@ -98,7 +98,7 @@ function applyLang() {
   $("seed").textContent = `${t("seed")}: ${seed}`;
   [...$("map").children].forEach((l, i) => { l.querySelector("h3").textContent = `${i + 1} · ${t("stages")[i]}`;
     l.querySelector("span").textContent = `${SIZES[i][0]} · ${t("place")}`; });
-  soundLabel(); if (stage >= 0) rl();
+  soundLabel(); if (stage >= 0) rl(); renderAcct();
 }
 $("lang").onchange = e => { lang = e.target.value; try { localStorage.pcLang = lang; } catch (x) {} applyLang(); };
 
@@ -110,6 +110,7 @@ function start(rand) { // rand = true: completely random questions, ignores the 
   const r = rng(rand ? Math.random() + ":" + Date.now() : seed);
   for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
   round = pool.slice(0, CFG.perRound).map(q => ({ q: q.en, ko: q.ko, keywords: q.keywords }));
+  daily = !rand && seed === today(); bestTier = []; // only today's seeded game counts for the streak
   qi = 0; stage = -1; setScore(0); show("game"); ask();
 }
 function ask() {
@@ -140,7 +141,7 @@ function advance() {
   if (++qi >= round.length) {
     $("final").textContent = score;
     $("reach").textContent = t("reach").replace("{n}", stage + 1).replace("{s}", t("stages")[stage]);
-    show("end"); beep(880, .4); return;
+    show("end"); beep(880, .4); endScreen(); return;
   }
   ask();
 }
@@ -167,6 +168,7 @@ async function submit() { // look the answer up on Wikipedia
     if (found.includes(r.title)) return bad(t("dup"));
     found.push(r.title);
     const T = tierFor(r.views), c = T.color;
+    if (!bestTier[qi] || T.points > bestTier[qi].points) bestTier[qi] = T; // rarest answer of this question
     $("chips").insertAdjacentHTML("beforeend",
       `<span style="border-color:${c}99;background:${c}22">${r.title} <b style="color:${c}">+${T.points}</b> <i>${T.code}</i></span>`);
     say(`<b>+${T.points}</b> <i>${T.code} · ${lang === "ko" ? T.ko : T.name}</i>`, c);
@@ -182,6 +184,51 @@ $("rand").onclick = () => start(true);
 $("again").onclick = () => start(true);
 $("info").onclick = () => $("modal").hidden = false;
 $("close").onclick = () => $("modal").hidden = true;
+
+/* ---------- Accounts, streak and sharing ---------- */
+let daily = false, bestTier = [];
+const today = () => new Date().toISOString().slice(0, 10); // UTC day, same as the seed
+function renderAcct() {
+  const u = Account.user(); $("login").textContent = t(u ? "logout" : "login");
+  if (!u) { $("who").textContent = ""; return; }
+  const s = Account.stats(today());
+  $("who").textContent = `👤 ${u} · ` + t("streak").replace("{n}", s.streak).replace("{b}", s.best);
+}
+function shareText() { // "Today's Physillion score: 0300  🟥🟧⬜⬛⬛⬛⬛"  (one square per question = rarest answer found)
+  const sq = round.map((_, i) => bestTier[i] ? (bestTier[i].emoji || "🟦") : "⬛").join("");
+  const line = t(daily ? "shareDaily" : "shareOther").replace("{s}", String(score).padStart(4, "0")).replace("{b}", sq);
+  return /^https?:$/.test(location.protocol) ? line + "\n" + location.origin + location.pathname : line;
+}
+async function endScreen() {
+  const text = shareText();
+  $("sharetext").textContent = text;
+  $("xBtn").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text);
+  $("shareBtn").hidden = !navigator.share;
+  const el = $("streakEnd"); el.textContent = "";
+  if (!daily) return;
+  if (Account.user()) {
+    const r = await Account.recordDaily(seed, score);
+    el.textContent = t("streakEnd").replace("{n}", r.streak); renderAcct();
+  } else el.innerHTML = `<button class="ghost" id="loginHint">${t("loginHint")}</button>`;
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) { const a = document.createElement("textarea"); a.value = text; document.body.appendChild(a); a.select();
+    try { document.execCommand("copy"); } catch (x) {} a.remove(); }
+}
+const openLogin = () => { $("loginbox").hidden = false; $("uname").placeholder = t("unamePh"); $("uname").focus(); };
+async function doLogin() {
+  const n = await Account.login($("uname").value); if (!n) return;
+  $("loginbox").hidden = true; $("uname").value = ""; renderAcct();
+  if (document.body.dataset.s === "end") endScreen(); // log in after a game: save its streak now
+}
+$("login").onclick = async () => { if (Account.user()) { await Account.logout(); renderAcct(); } else openLogin(); };
+$("loginGo").onclick = doLogin;
+$("loginX").onclick = () => $("loginbox").hidden = true;
+$("uname").onkeydown = e => { if (e.key === "Enter" && !e.isComposing) doLogin(); };
+$("streakEnd").onclick = e => { if (e.target.id === "loginHint") openLogin(); };
+$("shareBtn").onclick = () => navigator.share({ text: shareText() }).catch(() => {});
+$("copyBtn").onclick = async () => { await copyText(shareText()); const b = $("copyBtn"); b.textContent = t("copied"); setTimeout(() => b.textContent = t("copy"), 1500); };
 
 /* ---------- Init ---------- */
 setScore(0); applyLang();

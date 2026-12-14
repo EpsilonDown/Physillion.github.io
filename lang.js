@@ -16,6 +16,11 @@ const I18N = {
     stage: "Stage", place: "placeholder", scale: "Length scale (m, log) · score 0–8000",
     check: "Checking…", nopage: "Can't seem to find it...", nofit: "“{t}” doesn't fit this category", views: "views/mo",
     dup: "Already found", neterr: "Can't seem to find it...", 
+    login: "Log in", logout: "Log out", loginT: "Log in", loginP: "Pick a nickname to save your daily streak on this device.",
+    unamePh: "Nickname", loginGo: "Continue", cancel: "Cancel", loginHint: "Log in to save your streak",
+    streak: "🔥 {n}-day streak · best {b}", streakEnd: "🔥 {n}-day streak",
+    share: "Share", copy: "Copy", copied: "Copied!", shareX: "Post on X",
+    shareDaily: "Today's Physillion score: {s}  {b}", shareOther: "Physillion random score: {s}  {b}",
     stages: ["Planck scale", "Particle scale", "Atomic scale", "Microscopic scale", "Classic scale", "Colossal scale", "Planetary scale", "Solar system scale", "Stellar scale", "Galactic scale"]
   },
   ko: {
@@ -28,12 +33,17 @@ const I18N = {
     final: "최종 점수", reach: "{n}단계까지 성장했습니다: {s}", again: "랜덤 게임 플레이",
     how: "게임 방법", got: "확인",
     h1: "주제 7개, 주제당 25초 시간이 주어집니다. 위키백과에서 검색해 문서가 주제에 맞으면 정답으로 인정됩니다.",
-    h2: "위키백과 문서 조회수가 적을수록 희귀한 답으로 인정됩니다: {tiers}.",
+    h2: "위키백과 문서가 덜 알려질수록 희귀한 답입니다: {tiers}.",
     h3: "매일 모든 사람이 같은 7개 주제를 받습니다",
     h4: "문제는 <code>questions.js</code>, 등급과 인기도 기준은 <code>rarity.js</code>에 있습니다. 인터넷 연결이 필요합니다.",
     stage: "단계", place: "임시 이미지", scale: "길이 규모 (m, 로그) · 점수 0–8000",
     check: "위키백과 확인 중…", nopage: "찾을 수 없습니다...", nofit: "“{t}”은(는) 이 주제에 맞지 않습니다", views: "views/mo",
     dup: "이미 찾은 답입니다", neterr: "찾을 수 없습니다...",
+    login: "로그인", logout: "로그아웃", loginT: "로그인", loginP: "닉네임을 정하면 이 기기에 연속 플레이 기록이 저장됩니다.",
+    unamePh: "닉네임", loginGo: "계속", cancel: "취소", loginHint: "로그인하고 연속 기록을 저장하세요",
+    streak: "🔥 {n}일 연속 · 최고 {b}일", streakEnd: "🔥 연속 {n}일",
+    share: "공유", copy: "복사", copied: "복사됨!", shareX: "X에 공유",
+    shareDaily: "오늘의 Physillion 점수: {s}  {b}", shareOther: "Physillion 랜덤 점수: {s}  {b}",
     stages: ["플랑크 크기", "입자 크기", "원자 크기", "미시 세계", "고전 세계", "거대 세계", "행성 크기", "태양계 크기", "항성 크기", "은하 크기"]
   }
 };

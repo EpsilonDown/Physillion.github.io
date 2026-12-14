@@ -128,3 +128,15 @@ html[lang="ko"] *{letter-spacing:normal!important}                              
 
 /* v8: longer end-screen button label fits on one line */
 #again{font-size:clamp(1rem,4.6vw,1.6rem);white-space:nowrap;padding:.5em 1.2em}
+
+/* v9: accounts + sharing */
+a.ghost{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
+#sharetext{white-space:pre-wrap;word-break:break-word;background:#0006;border:1px solid #ffffff24;border-radius:12px;padding:.7em 1em;font:inherit;font-size:clamp(.68rem,3.1vw,1rem);padding:.7em .8em;max-width:min(520px,100%);user-select:text;-webkit-user-select:text}
+#streakEnd{min-height:1.4em;font-weight:700}
+#who{min-height:1.2em}
+#loginbox{position:fixed;inset:0;z-index:20;background:#000a;display:grid;place-items:center;padding:1rem}
+#loginbox .card{width:min(420px,100%)}
+#loginbox p{color:var(--dim);line-height:1.5}
+#uname{width:100%;padding:.6em .9em;border-radius:12px;border:2px solid #ffffff30;background:#0003;color:var(--ink);font-size:16px;user-select:text;-webkit-user-select:text}
+#uname:focus{outline:0;border-color:var(--acc)}
+#loginGo{border:0;border-radius:12px;background:var(--acc);color:#1a1100;font-weight:700;padding:.7em}
