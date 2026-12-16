@@ -140,3 +140,12 @@ a.ghost{display:inline-flex;align-items:center;text-decoration:none;color:inheri
 #uname{width:100%;padding:.6em .9em;border-radius:12px;border:2px solid #ffffff30;background:#0003;color:var(--ink);font-size:16px;user-select:text;-webkit-user-select:text}
 #uname:focus{outline:0;border-color:var(--acc)}
 #loginGo{border:0;border-radius:12px;background:var(--acc);color:#1a1100;font-weight:700;padding:.7em}
+
+/* v10: background characters */
+#critters{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.critter{position:absolute;left:0;top:0;will-change:transform}
+.critter img{display:block;height:auto;filter:drop-shadow(0 0 8px #a66bff66);user-select:none;-webkit-user-drag:none}
+.bubble{position:absolute;bottom:100%;left:0;margin-bottom:8px;width:max-content;max-width:min(240px,72vw);background:#f3ecff;color:#1c1033;
+  border-radius:14px;padding:.5em .8em;font-size:clamp(.72rem,2.9vw,.9rem);line-height:1.35;text-align:left;box-shadow:0 4px 18px #0006;opacity:0;transition:opacity .4s}
+.bubble::after{content:"";position:absolute;top:100%;left:var(--tail,50%);transform:translateX(-50%);border:8px solid transparent;border-top-color:#f3ecff;border-bottom:0}
+html[lang="ko"] .bubble{word-break:keep-all}

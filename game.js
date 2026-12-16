@@ -75,7 +75,7 @@ function setScore(s) {
   $("fill").style.width = p + "%"; $("pin").style.left = p + "%"; $("pin").textContent = s; $("score").textContent = s;
   if (st !== stage) {
     if (stage >= 0) beep(660 + st * 60, .3);
-    stage = st;
+    stage = st; Critters.setStage(st + 1); // background characters follow the stage
     [...$("map").children].forEach((l, i) => { // zoom out: old scene shrinks, next scene shrinks into view
       const d = i - st;
       l.style.transform = `scale(${Math.pow(CFG.zoom, Math.max(-1, Math.min(d, 1)))})`;
