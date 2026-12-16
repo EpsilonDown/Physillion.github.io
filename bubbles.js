@@ -3,23 +3,37 @@
    (lines without a Korean version are shown in English). Stage 10 has no lines yet. */
 window.PHYSILLION_BUBBLES = {
   1: [ // Planck scale
-    "Contrary to popular belief, planck length is not the smallest possible unit.",
-    "Quantum information science attracts quantum gravity researchers like anglerfish attracts other fish."
+    "Contrary to popular belief, planck length is not the smallest possible unit",
+    "Quantum information science attracts quantum gravity researchers like anglerfish attracts other fish"
   ],
   2: [ // Particle scale
-    "Why do particles change in so quick, like under 10^-11 to 10^-19 seconds? Think of inverse logrithmic scale. They're just going through puberty. ",
+    "Why do particles change so quick, like under 10^-11 to 10^-19 seconds? Think of inverse logarithmic scale, they're just going through puberty",
     "Recent influx of jelly toys are effort to teach wave particle duality intuitively"
   ],
   3: [ // Atomic scale
-    "Now that we can actually see atoms, wonder why we haven't seen influx of atom deniers."
+    "Now that we can actually see atoms, wonder why we haven't seen influx of atom deniers",
+     "Popular atomic model is wrong not just because ",
   ],
   4: [ // Microscopic scale
-    "Chat, add one electron to every atom in their body. No, on every potassium specifically."
+    "Chat, add one electron to every atom in their body. No, on every potassium specifically",
+    "What if consciousness is just related to that one specific neuron doing something so stupid no one bet an eye"
   ],
-  5: ["..."],  // Classic scale
-  6: ["..."],  // Colossal scale
-  7: ["..."],  // Planetary scale
-  8: ["..."],  // Solar system scale
-  9: ["..."],  // Stellar scale
-  10: []       // Galactic scale
+  5: ["Isaac Newton"
+      "Artificial tongue will be realized even later than artificial eye. Put in some feature to immediately go numb when trying to say something bad, or literally killing someone with words.",
+      "Soon we will get master, grandmaster, doctor, postdoc, neodoc, and finally grandeur"
+
+     ],  // Classic scale
+  6: ["We still worship the sky, we just wish for the supernova neutrino instead of solar eclipse",
+      "Privatization of Higgs particle squares its energy, as God particle becomes Oh-My-God Particle",
+      "Making one-way orbital collider and hoping a space ray collides"
+     ],  // Colossal scale
+  7: ["Why do people who cannot even manage Earth think space would be any better"
+     ],  // Planetary scale
+  8: ["...",
+     "..."
+     ],  // Solar system scale
+  9: ["..."
+     ],  // Stellar scale
+  10: ["..."
+      ]       // Galactic scale
 };
