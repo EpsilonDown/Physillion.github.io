@@ -6,10 +6,11 @@ const CFG = {
   afterAnswer: 3,                                 // seconds left on the timer after each correct answer
   autoNextMs: 1000,                               // auto "Next" after a question ends
   gainMs: 1300,                                   // how long "+score tier" stays visible
-  steps: [0, 300, 700, 1300, 2000, 2900, 4000, 5300, 6600, 8000] // score needed to reach map stages 1..10
 };
 const SIZES = [["~10⁻³⁵ m", -35], ["~10⁻²⁰ m", -20], ["~10⁻¹⁰ m", -10], ["~10⁻⁵ m", -5], ["~1 m", 0],
                ["~10³ m", 3], ["~10⁶ m", 6], ["~10¹² m", 12], ["~10¹⁵ m", 15], ["~10²⁰ m", 20]]; // [label, exponent of metres]
+// Linear progress: score maps evenly onto the length ruler (10^-35 m .. 10^20 m), and a stage begins exactly when the pin reaches its size.
+CFG.steps = SIZES.map(z => Math.round((z[1] + 35) / 55 * CFG.max));
 const $ = id => document.getElementById(id);
 const TIERS = window.PHYSILLION_TIERS || {};
 let lang = "en", sound = true, ac, score = 0, stage = -1, round = [], qi = 0, found = [], left = 0, last = 0, timer, live = false, adv, gt;
@@ -65,13 +66,10 @@ for (let e = -35; e <= 20; e++) { const M = e % 5 === 0;
   logRow += `<u class="${M ? "M" : ""}" style="left:${(e + 35) / 55 * 100}%">${M ? `<small>10${sup(e)}</small>` : ""}</u>`; }
 $("ruler").innerHTML = `<div class="log"><i id="fill"></i><em id="pin">0</em>${logRow}</div><p id="cap"></p><p id="rl"></p>`;
 const rl = () => $("rl").textContent = `${t("stage")} ${stage + 1} · ${t("stages")[stage]} · ${SIZES[stage][0]}`;
-const EXPS = SIZES.map(z => z[1]);
-const pinPct = (s, k) => { const a = CFG.steps[k], b = CFG.steps[k + 1];
-  const e = b === undefined ? EXPS[k] : EXPS[k] + (s - a) / (b - a) * (EXPS[k + 1] - EXPS[k]);
-  return (e + 35) / 55 * 100; };
+const pinPct = s => s / CFG.max * 100;              // the pin moves at constant speed along the ruler
 function setScore(s) {
   score = s; let st = 0; CFG.steps.forEach((x, i) => { if (s >= x) st = i; });
-  const p = pinPct(s, st);
+  const p = pinPct(s);
   $("fill").style.width = p + "%"; $("pin").style.left = p + "%"; $("pin").textContent = s; $("score").textContent = s;
   if (st !== stage) {
     if (stage >= 0) beep(660 + st * 60, .3);
@@ -232,3 +230,4 @@ $("copyBtn").onclick = async () => { await copyText(shareText()); const b = $("c
 
 /* ---------- Init ---------- */
 setScore(0); applyLang();
+const ver = $("ver"); if (ver) ver.textContent = "v" + (window.PHYSILLION_VERSION || "?") + "\n" + (window.PHYSILLION_BUILD || "");

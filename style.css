@@ -149,3 +149,6 @@ a.ghost{display:inline-flex;align-items:center;text-decoration:none;color:inheri
   border-radius:14px;padding:.5em .8em;font-size:clamp(.72rem,2.9vw,.9rem);line-height:1.35;text-align:left;box-shadow:0 4px 18px #0006;opacity:0;transition:opacity .4s}
 .bubble::after{content:"";position:absolute;top:100%;left:var(--tail,50%);transform:translateX(-50%);border:8px solid transparent;border-top-color:#f3ecff;border-bottom:0}
 html[lang="ko"] .bubble{word-break:keep-all}
+
+/* v11: build version stamp */
+#ver{position:fixed;right:8px;bottom:max(4px,env(safe-area-inset-bottom));z-index:7;font-size:.55rem;line-height:1.25;text-align:right;white-space:pre;color:var(--dim);opacity:.6;pointer-events:none}
