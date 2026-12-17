@@ -29,11 +29,15 @@ window.PHYSILLION_BUBBLES = {
      ],  // Colossal scale
   7: ["Why do people who cannot even manage Earth think space would be any better"
      ],  // Planetary scale
-  8: ["...",
-     "..."
+  8: ["Latest news: Earth is no longer a planet, as it failed to clear up its orbit",
+     "If aliens are on planet with no sea, would their 'voyager' be called jogger, hiker or something",
+      "If we had multiple moons, would there have been wars between different moon worshipping tribes?"
      ],  // Solar system scale
-  9: ["..."
+  9: ["Two space civilizations finally meet, ask each other if they know answer to those abnormal particles over GZK limit. They had no clue either."
+      "",
      ],  // Stellar scale
-  10: ["..."
+  10: ["Tbh, galaxy is fodder on logarithmic scale"
+        "Dark matter was conceptualized to explain why outer spiral of some galaxy have abnormal speed. Obviously galaxies are alive and our galaxy is really jacked, while DF2 is just nerd",
+        ""
       ]       // Galactic scale
 };
