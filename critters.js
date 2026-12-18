@@ -1,7 +1,7 @@
 /* critters.js - background characters that occasionally slide in from the side and move around.
    Data lives in characters.js (who / how they move) and bubbles.js (what they say). */
 const Critters = (() => {
-  const CR = { gapMin: 4, gapMax: 5, firstMin: 2, firstMax: 1.5, maxAtOnce: 2, bubbleChance: .65 }; // seconds between visits; raise gaps for fewer visits
+  const CR = { gapMin: 3, gapMax: 4, firstMin: 1.5, firstMax: 3, maxAtOnce: 2, bubbleChance: .65 }; // seconds between visits; raise gaps for fewer visits
   const layer = document.createElement("div"); layer.id = "critters"; document.body.appendChild(layer);
   const live = [], lastText = {}, reduce = matchMedia("(prefers-reduced-motion: reduce)");
   let stage = 1, timer = 0, raf = 0, prev = 0;
@@ -23,9 +23,9 @@ const Critters = (() => {
   function pos(c, u) {
     if (c.calm) return { x: c.rest, y: c.y0 };            // reduced-motion devices: no movement
     if (c.motion === "horizontal") return { x: lerp(c.off, c.offEnd, u), y: c.y0 + Math.sin(u * 20) * 6 };
-    if (c.motion === "float") return { // slow flight from one side to the other, swaying left/right and bobbing up/down
-      x: lerp(c.off, c.offEnd, u) + c.S * .25 * Math.sin(c.w1 * u * 6.283 + c.p1),
-      y: c.y0 + c.ay * Math.sin(c.w2 * u * 6.283 + c.p2) + c.ay * .4 * Math.sin(c.w1 * 2.3 * u * 6.283 + c.p1) };
+    if (c.motion === "float") return { // constant-speed flight from one end to the other (no easing); only a gentle vertical bob
+      x: lerp(c.off, c.offEnd, u),
+      y: c.y0 + c.fy * Math.sin(c.w2 * u * 6.283 + c.p2) };
     const f = PATH[c.motion] || PATH.static, E = .14; // first and last 14%: slide in from / out to the side
     if (u < E) { const p = f(c, E); return { x: lerp(c.off, p.x, ease(u / E)), y: p.y }; }
     if (u > 1 - E) { const p = f(c, 1 - E); return { x: lerp(p.x, c.off, ease((u - 1 + E) / E)), y: p.y }; }
@@ -42,9 +42,10 @@ const Critters = (() => {
     layer.appendChild(el);
     const mo = motion || def.motion || "static";
     live.push({ calm: reduce.matches, el, img, bub, bw: bub ? bub.offsetWidth : 0, S, W, motion: mo, off: side < 0 ? -S : W + S,
-      offEnd: side < 0 ? W + S : -S, u: 0, dur: text ? Math.max(mo === "float" ? 18 : 12, 7 + text.length * .09) : (mo === "float" ? rnd(16, 22) : rnd(8, 12)),
+      offEnd: side < 0 ? W + S : -S, u: 0, dur: mo === "float" ? Math.max(Math.min(30, Math.max(14, (W + 2 * S) / 40)), text ? 8 + text.length * .1 : 0) // float: ~40 px/s, longer if it has a long line
+        : text ? Math.max(12, 7 + text.length * .09) : rnd(8, 12),
       y0: rnd(.58, .74) * H, cx: rnd(.3, .7) * W, ax: Math.min(W * .3, 150), ay: Math.min(H * .07, 45),
-      w1: rnd(.8, 1.6), w2: rnd(1.4, 2.4), w3: rnd(1.2, 2.2), p3: rnd(0, 6.28), p1: rnd(0, 6.28), p2: rnd(0, 6.28),
+      w1: rnd(.8, 1.6), w2: rnd(1, 1.8), fy: Math.min(H * .045, 28), w3: rnd(1.2, 2.2), p3: rnd(0, 6.28), p1: rnd(0, 6.28), p2: rnd(0, 6.28),
       rx: Math.min(W * .3, 150), ry: Math.min(H * .1, 70), a0: rnd(0, 6.28), dir: Math.random() < .5 ? -1 : 1, revs: 1.5,
       rest: side < 0 ? S * .55 + 8 : W - S * .55 - 8 });
     if (!raf) { prev = performance.now(); raf = requestAnimationFrame(frame); }
