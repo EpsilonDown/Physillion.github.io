@@ -6,11 +6,10 @@ const CFG = {
   afterAnswer: 3,                                 // seconds left on the timer after each correct answer
   autoNextMs: 1000,                               // auto "Next" after a question ends
   gainMs: 1300,                                   // how long "+score tier" stays visible
+  steps: [0, 500, 1100, 1800, 2500, 3200, 4000, 5000, 6000, 8000], // score needed to reach map stages 1..10
 };
 const SIZES = [["~10⁻³⁵ m", -35], ["~10⁻²⁰ m", -20], ["~10⁻¹⁰ m", -10], ["~10⁻⁵ m", -5], ["~1 m", 0],
                ["~10³ m", 3], ["~10⁶ m", 6], ["~10¹² m", 12], ["~10¹⁵ m", 15], ["~10²⁰ m", 20]]; // [label, exponent of metres]
-// Linear progress: score maps evenly onto the length ruler (10^-35 m .. 10^20 m), and a stage begins exactly when the pin reaches its size.
-CFG.steps = SIZES.map(z => Math.round((z[1] + 35) / 55 * CFG.max));
 const $ = id => document.getElementById(id);
 const TIERS = window.PHYSILLION_TIERS || {};
 let lang = "en", sound = true, ac, score = 0, stage = -1, round = [], qi = 0, found = [], left = 0, last = 0, timer, live = false, adv, gt;
@@ -52,12 +51,15 @@ const soundLabel = () => document.querySelectorAll(".snd").forEach(b => b.textCo
 document.querySelectorAll(".snd").forEach(b => b.onclick = () => {
   sound = !sound; try { localStorage.pcSound = sound ? "on" : "off"; } catch (e) {} soundLabel(); beep(600); });
 
-/* ---------- Map (zooming out). Light vector art only; far-away scenes are not rendered ---------- */
-const art = i => `<svg viewBox="-50 -50 100 100" fill="none" stroke="currentColor" stroke-width=".8">${
-  Array.from({ length: i + 2 }, (_, k) => `<circle r="${6 + k * 38 / (i + 1)}"/>`).join("")}<circle r="2.5" fill="currentColor" stroke="none"/></svg>`;
-$("map").innerHTML = SIZES.map((s, i) =>
-  `<div class="layer" style="z-index:${20 - i};background:radial-gradient(circle at 50% 45%,hsl(${240 - i * 24} 55% ${14 + i * 3.5}%),hsl(${240 - i * 24} 60% 5%))">
-     <div><div class="art">${art(i)}</div><h3></h3><span></span></div></div>`).join("");
+/* ---------- Map (zooming out): one picture per stage from backgrounds.js; a plain gradient while none is set ---------- */
+const BG = window.PHYSILLION_BACKGROUNDS || {};
+const bgUrl = i => { const p = (BG[i + 1] || "").trim(); return p && !/(^|\/)\.[a-z]+$/i.test(p) ? encodeURI(p) : ""; }; // "backgrounds/.png" = not set yet
+const grad = i => `radial-gradient(circle at 50% 45%,hsl(${240 - i * 24} 55% ${14 + i * 3.5}%),hsl(${240 - i * 24} 60% 5%))`;
+$("map").innerHTML = SIZES.map((s, i) => `<div class="layer" style="z-index:${20 - i};background:${grad(i)}"></div>`).join("");
+function loadBg(l, i) { // a picture is requested only when its stage is current, next or previous
+  if (l.dataset.on) return; l.dataset.on = 1;
+  const u = bgUrl(i); if (u) l.style.background = `url("${u}") center/cover no-repeat, ${grad(i)}`; // gradient stays as the fallback
+}
 
 /* ---------- Ruler: ONE logarithmic length scale, 10^-35 m .. 10^20 m. The pin follows the score (0..max) ---------- */
 const sup = n => String(n).replace(/-/g, "⁻").replace(/\d/g, d => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]);
@@ -80,7 +82,7 @@ function setScore(s) {
       l.style.opacity = i < st ? 0 : 1;
       clearTimeout(l._t);
       if (d > 1) l.style.visibility = "hidden";                       // hidden behind the others: do not render
-      else if (d >= -1) l.style.visibility = "visible";
+      else if (d >= -1) { l.style.visibility = "visible"; loadBg(l, i); }
       else l._t = setTimeout(() => l.style.visibility = "hidden", 1900); // after it has faded out
     });
     rl();
@@ -94,8 +96,6 @@ function applyLang() {
   document.querySelectorAll("[data-i]").forEach(e => e.innerHTML = t(e.dataset.i).replace("{tiers}", tierList()));
   $("ans").placeholder = t("ph"); $("lang").value = lang; $("cap").textContent = t("scale");
   $("seed").textContent = `${t("seed")}: ${seed}`;
-  [...$("map").children].forEach((l, i) => { l.querySelector("h3").textContent = `${i + 1} · ${t("stages")[i]}`;
-    l.querySelector("span").textContent = `${SIZES[i][0]} · ${t("place")}`; });
   soundLabel(); if (stage >= 0) rl(); renderAcct();
 }
 $("lang").onchange = e => { lang = e.target.value; try { localStorage.pcLang = lang; } catch (x) {} applyLang(); };

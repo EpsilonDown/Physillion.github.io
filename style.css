@@ -152,3 +152,6 @@ html[lang="ko"] .bubble{word-break:keep-all}
 
 /* v11: build version stamp */
 #ver{position:fixed;right:8px;bottom:max(4px,env(safe-area-inset-bottom));z-index:7;font-size:.55rem;line-height:1.25;text-align:right;white-space:pre;color:var(--dim);opacity:.6;pointer-events:none}
+
+/* v12: stage background pictures - a light dim keeps the text readable on bright pictures (0 = none, 1 = black) */
+.layer::after{content:"";position:absolute;inset:0;background:rgba(7,11,24,.3);pointer-events:none}
