@@ -5,14 +5,14 @@
    Tips: landscape pictures around 1920x1080 work best (they are stretched to cover the screen, centred);
    keep each file small (under ~1 MB) so the next stage loads quickly. Pictures load only when needed. */
 window.PHYSILLION_BACKGROUNDS = {
-  1:  "backgrounds/.png",   // Planck scale
-  2:  "backgrounds/.png",   // Particle scale
-  3:  "backgrounds/.png",   // Atomic scale
-  4:  "backgrounds/.png",   // Microscopic scale
-  5:  "backgrounds/.png",   // Classic scale
-  6:  "backgrounds/.png",   // Colossal scale
-  7:  "backgrounds/.png",   // Planetary scale
-  8:  "backgrounds/.png",   // Solar system scale
-  9:  "backgrounds/.png",   // Stellar scale
-  10: "backgrounds/.png"    // Galactic scale
+  1:  "backgrounds/planckstage.png",   // Planck scale
+  2:  "backgrounds/quantumstage.png",   // Particle scale
+  3:  "backgrounds/quantumstage.png",   // Atomic scale
+  4:  "backgrounds/microstage.png",   // Microscopic scale
+  5:  "backgrounds/classicstage.png",   // Classic scale
+  6:  "backgrounds/continentalstage.png",   // Colossal scale
+  7:  "backgrounds/globestage.png",   // Planetary scale
+  8:  "backgrounds/solarstage.png",   // Solar system scale
+  9:  "backgrounds/starstage.png",   // Stellar scale
+  10: "backgrounds/galaxy.jpeg"    // Galactic scale
 };
