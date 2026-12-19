@@ -13,6 +13,6 @@ window.PHYSILLION_BACKGROUNDS = {
   6:  "backgrounds/continentalstage.png",   // Colossal scale
   7:  "backgrounds/globestage.png",   // Planetary scale
   8:  "backgrounds/solarstage.png",   // Solar system scale
-  9:  "backgrounds/starstage.png",   // Stellar scale
+  9:  "backgrounds/stellarstage.jpeg",   // Stellar scale
   10: "backgrounds/galaxy.jpeg"    // Galactic scale
 };
