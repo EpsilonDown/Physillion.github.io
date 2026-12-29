@@ -155,3 +155,9 @@ html[lang="ko"] .bubble{word-break:keep-all}
 
 /* v12: stage background pictures - a light dim keeps the text readable on bright pictures (0 = none, 1 = black) */
 .layer::after{content:"";position:absolute;inset:0;background:rgba(7,11,24,.3);pointer-events:none}
+
+/* v13: smoother scene transitions - gentle easing, no hard edge lines, pictures fade in */
+.layer{box-shadow:none;transition:transform 2.6s cubic-bezier(.4,0,.2,1),opacity 1.9s cubic-bezier(.4,0,.2,1)}
+.pic{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity .9s ease}
+.pic.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.layer,.pic{transition-duration:.01s}}
