@@ -2,7 +2,7 @@
 const CFG = {
   perRound: 7, seconds: 25,
   max: 8000,                                      // score range 0..max
-  zoom: 6,                                        // scale step between map scenes
+  zoom: 3,                                        // how much closer the next scene starts (it zooms out from this to 1)
   afterAnswer: 3,                                 // seconds left on the timer after each correct answer
   autoNextMs: 1000,                               // auto "Next" after a question ends
   gainMs: 1300,                                   // how long "+score tier" stays visible
@@ -13,7 +13,9 @@ const SIZES = [["~10⁻³⁵ m", -35], ["~10⁻²⁰ m", -20], ["~10⁻¹⁰ m",
 const $ = id => document.getElementById(id);
 const TIERS = window.PHYSILLION_TIERS || {};
 let lang = "en", sound = true, ac, score = 0, stage = -1, round = [], qi = 0, found = [], left = 0, last = 0, timer, live = false, adv, gt;
-try { lang = localStorage.pcLang || "en"; sound = localStorage.pcSound !== "off"; } catch (e) {}
+// First visit: follow the browser/system language (Korean -> Korean, anything else -> English). A language picked in the menu is remembered and wins.
+const sysLang = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase().startsWith("ko") ? "ko" : "en";
+try { lang = localStorage.pcLang || sysLang; sound = localStorage.pcSound !== "off"; } catch (e) { lang = sysLang; }
 if (!I18N[lang]) lang = "en";
 const seed = new URLSearchParams(location.search).get("seed") || new Date().toISOString().slice(0, 10); // UTC day
 const t = k => I18N[lang][k];
@@ -55,10 +57,13 @@ document.querySelectorAll(".snd").forEach(b => b.onclick = () => {
 const BG = window.PHYSILLION_BACKGROUNDS || {};
 const bgUrl = i => { const p = (BG[i + 1] || "").trim(); return p && !/(^|\/)\.[a-z]+$/i.test(p) ? encodeURI(p) : ""; }; // "backgrounds/.png" = not set yet
 const grad = i => `radial-gradient(circle at 50% 45%,hsl(${240 - i * 24} 55% ${14 + i * 3.5}%),hsl(${240 - i * 24} 60% 5%))`;
-$("map").innerHTML = SIZES.map((s, i) => `<div class="layer" style="z-index:${20 - i};background:${grad(i)}"></div>`).join("");
-function loadBg(l, i) { // a picture is requested only when its stage is current, next or previous
+$("map").innerHTML = SIZES.map((s, i) => `<div class="layer" style="z-index:${20 - i};background:${grad(i)}"><div class="pic"></div></div>`).join("");
+function loadBg(l, i) { // picture is fetched when its stage is within 2 stages ahead; it fades in once loaded (no pop)
   if (l.dataset.on) return; l.dataset.on = 1;
-  const u = bgUrl(i); if (u) l.style.background = `url("${u}") center/cover no-repeat, ${grad(i)}`; // gradient stays as the fallback
+  const u = bgUrl(i); if (!u) return;
+  const img = new Image();
+  img.onload = () => { const pic = l.firstChild; pic.style.backgroundImage = `url("${u}")`; requestAnimationFrame(() => pic.classList.add("on")); };
+  img.src = u;
 }
 
 /* ---------- Ruler: ONE logarithmic length scale, 10^-35 m .. 10^20 m. The pin follows the score (0..max) ---------- */
@@ -74,16 +79,21 @@ function setScore(s) {
   const p = pinPct(s);
   $("fill").style.width = p + "%"; $("pin").style.left = p + "%"; $("pin").textContent = s; $("score").textContent = s;
   if (st !== stage) {
+    const prev = stage;
     if (stage >= 0) beep(660 + st * 60, .3);
     stage = st; if (typeof Critters !== "undefined") Critters.setStage(st + 1); // background characters follow the stage
-    [...$("map").children].forEach((l, i) => { // zoom out: old scene shrinks, next scene shrinks into view
-      const d = i - st;
-      l.style.transform = `scale(${Math.pow(CFG.zoom, Math.max(-1, Math.min(d, 1)))})`;
-      l.style.opacity = i < st ? 0 : 1;
-      clearTimeout(l._t);
-      if (d > 1) l.style.visibility = "hidden";                       // hidden behind the others: do not render
-      else if (d >= -1) { l.style.visibility = "visible"; loadBg(l, i); }
-      else l._t = setTimeout(() => l.style.visibility = "hidden", 1900); // after it has faded out
+    const Z = CFG.zoom; // Smooth zoom-out: the new scene fades in ON TOP, zooming from Z to 1, over the old scene, which is then hidden
+    [...$("map").children].forEach((l, i) => {
+      const d = i - st, S = l.style; clearTimeout(l._t);
+      if (d > 1) { S.visibility = "hidden"; S.opacity = 0; S.transform = `scale(${Z})`; S.zIndex = 1; if (d === 2) loadBg(l, i); return; } // far ahead: not drawn, picture pre-fetched
+      if (i === st) {
+        if (S.visibility === "hidden") { S.transition = "none"; S.opacity = 0; S.transform = `scale(${Z})`; void l.offsetWidth; S.transition = ""; } // start zoomed-in and transparent
+        S.visibility = "visible"; S.zIndex = 30; S.opacity = 1; S.transform = "scale(1)"; loadBg(l, i);
+      } else if (d === 1) { S.visibility = "visible"; S.zIndex = 1; S.opacity = 0; S.transform = `scale(${Z})`; loadBg(l, i); } // next scene waits
+      else { // previous scene: stays full-size underneath (so the screen never goes dark), hidden once the new one is fully in
+        S.zIndex = i === prev ? 29 : 20;
+        l._t = setTimeout(() => S.visibility = "hidden", 2100);
+      }
     });
     rl();
   }
